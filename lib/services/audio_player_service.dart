@@ -20,15 +20,13 @@ class AudioPlayerService extends ChangeNotifier {
   bool _isLoading = false;
   String? _playbackError;
 
-  /// Monotonic counter to prevent out-of-order async audio loads when the user
-  /// rapidly taps Next or different songs (Rule 7).
+  /// Monotonic counter to prevent out-of-order async audio loads on rapid
+  /// track changes.
   int _playbackGeneration = 0;
 
-  AudioPlayerService({
-    AudioPlayer? player,
-    QueueManager? queueManager,
-  })  : _player = player ?? AudioPlayer(),
-        _queueManager = queueManager ?? QueueManager() {
+  AudioPlayerService({AudioPlayer? player, QueueManager? queueManager})
+    : _player = player ?? AudioPlayer(),
+      _queueManager = queueManager ?? QueueManager() {
     _bindPlayerStreams();
   }
 
@@ -69,9 +67,10 @@ class AudioPlayerService extends ChangeNotifier {
     });
 
     _playerStateSub = _player.playerStateStream.listen((state) {
-      final playingNow = state.playing &&
-          state.processingState != ProcessingState.completed;
-      final loadingNow = state.processingState == ProcessingState.loading ||
+      final playingNow =
+          state.playing && state.processingState != ProcessingState.completed;
+      final loadingNow =
+          state.processingState == ProcessingState.loading ||
           state.processingState == ProcessingState.buffering;
 
       if (_isPlaying != playingNow || _isLoading != loadingNow) {
@@ -91,7 +90,7 @@ class AudioPlayerService extends ChangeNotifier {
     await _applyStepResult(step);
   }
 
-  /// Rule 1: Tap a song in any list -> sets queue to that list starting there.
+  /// Replaces the current queue with [songs] and starts playback at [startIndex].
   Future<void> playFromList(List<Song> songs, int startIndex) async {
     if (startIndex < 0 || startIndex >= songs.length) return;
     if (!songs[startIndex].hasPreview) return;
@@ -136,13 +135,13 @@ class AudioPlayerService extends ChangeNotifier {
     await _player.seek(clamped);
   }
 
-  /// Rule 2: Previous (>3s restarts current song; <=3s goes to previous).
+  /// Restarts the current track if past 3 seconds, otherwise skips to previous.
   Future<void> previous() async {
     final step = _queueManager.previous(_position);
     await _applyStepResult(step);
   }
 
-  /// Rule 3 & 6: Next (skips songs without preview URL).
+  /// Advances to the next playable track, skipping items without a preview URL.
   Future<void> next() async {
     final step = _queueManager.next(isAutoAdvance: false);
     await _applyStepResult(step);
@@ -158,7 +157,7 @@ class AudioPlayerService extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Rule 5: Removing currently playing song moves to next (or stops if none).
+  /// Removes the track at [index], advancing playback if it was active.
   Future<void> removeFromQueue(int index) async {
     final step = _queueManager.removeAt(index);
     if (step != null) {

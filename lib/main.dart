@@ -25,11 +25,7 @@ class PulseApp extends StatelessWidget {
   final StorageService storage;
   final ItunesApiService api;
 
-  const PulseApp({
-    super.key,
-    required this.storage,
-    required this.api,
-  });
+  const PulseApp({super.key, required this.storage, required this.api});
 
   @override
   Widget build(BuildContext context) {
@@ -83,9 +79,7 @@ class _PulseShellState extends State<PulseShell> {
     final screens = [
       const HomeScreen(),
       const SearchScreen(),
-      LibraryScreen(
-        onExploreTap: () => setState(() => _selectedIndex = 0),
-      ),
+      LibraryScreen(onExploreTap: () => setState(() => _selectedIndex = 0)),
     ];
 
     return Scaffold(
@@ -144,10 +138,7 @@ class _PulseShellState extends State<PulseShell> {
               ),
             ),
             Expanded(
-              child: IndexedStack(
-                index: _selectedIndex,
-                children: screens,
-              ),
+              child: IndexedStack(index: _selectedIndex, children: screens),
             ),
           ],
         ),

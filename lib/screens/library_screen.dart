@@ -302,9 +302,10 @@ class _FavouritesTab extends StatelessWidget {
         final song = favourites[index];
         return SongTile(
           song: song,
-          onTap: () => context
-              .read<AudioPlayerService>()
-              .playFromList(favourites, index),
+          onTap: () => context.read<AudioPlayerService>().playFromList(
+            favourites,
+            index,
+          ),
         );
       },
     );

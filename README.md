@@ -14,8 +14,9 @@ Pulse aims for a **Nocturne Velvet & Electric Amber** mood—deep obsidian surfa
 - **Library**: Persisted Favourites tab (tap to play list as queue) and Queue tab with drag-to-reorder, swipe-to-remove (including current track), and "Clear upcoming".
 - **Mini Player**: Persistent above bottom navigation on all screens with progress line, animated play/pause, and Hero transition.
 
-## Running Tests
+## Getting Started
 
 ```bash
-flutter test
+flutter pub get
+flutter run
 ```

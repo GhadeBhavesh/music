@@ -11,7 +11,7 @@ class PulseSpacing {
 }
 
 class PulseColors {
-  // Aura Stitch Dark Palette
+  // Dark Palette
   static const Color darkBg = Color(0xFF131317);
   static const Color darkSurfaceLowest = Color(0xFF0E0E12);
   static const Color darkSurfaceLow = Color(0xFF1B1B1F);
@@ -28,7 +28,7 @@ class PulseColors {
   static const Color darkSecondaryContainer = Color(0xFF571BC1);
   static const Color darkTertiary = Color(0xFFFFB9D2);
 
-  // Aura Light Palette (High-contrast companion)
+  // Light Palette
   static const Color lightBg = Color(0xFFF8F6F2);
   static const Color lightSurface = Color(0xFFFFFFFF);
   static const Color lightCard = Color(0xFFEFECE6);
@@ -61,8 +61,9 @@ class PulseColors {
     if (song == null) {
       return brightness == Brightness.dark ? darkSurface : lightCard;
     }
-    final palette =
-        brightness == Brightness.dark ? _songAurasDark : _songAurasLight;
+    final palette = brightness == Brightness.dark
+        ? _songAurasDark
+        : _songAurasLight;
     final hash = (song.id ^ song.artist.hashCode).abs();
     return palette[hash % palette.length];
   }
@@ -78,23 +79,28 @@ class PulseTheme {
     final surface = isDark ? PulseColors.darkSurface : PulseColors.lightSurface;
     final card = isDark ? PulseColors.darkCard : PulseColors.lightCard;
     final border = isDark ? PulseColors.darkBorder : PulseColors.lightBorder;
-    final textPrimary =
-        isDark ? PulseColors.darkTextPrimary : PulseColors.lightTextPrimary;
-    final textSecondary =
-        isDark ? PulseColors.darkTextSecondary : PulseColors.lightTextSecondary;
+    final textPrimary = isDark
+        ? PulseColors.darkTextPrimary
+        : PulseColors.lightTextPrimary;
+    final textSecondary = isDark
+        ? PulseColors.darkTextSecondary
+        : PulseColors.lightTextSecondary;
     final accent = isDark ? PulseColors.darkAccent : PulseColors.lightAccent;
-    final primaryContainer =
-        isDark ? PulseColors.darkPrimaryContainer : PulseColors.lightAccent;
-    final secondary =
-        isDark ? PulseColors.darkSecondary : PulseColors.lightSecondaryAccent;
+    final primaryContainer = isDark
+        ? PulseColors.darkPrimaryContainer
+        : PulseColors.lightAccent;
+    final secondary = isDark
+        ? PulseColors.darkSecondary
+        : PulseColors.lightSecondaryAccent;
 
     final colorScheme = ColorScheme(
       brightness: brightness,
       primary: accent,
       onPrimary: isDark ? PulseColors.darkOnPrimaryContainer : Colors.white,
       primaryContainer: primaryContainer,
-      onPrimaryContainer:
-          isDark ? PulseColors.darkOnPrimaryContainer : Colors.white,
+      onPrimaryContainer: isDark
+          ? PulseColors.darkOnPrimaryContainer
+          : Colors.white,
       secondary: secondary,
       onSecondary: isDark ? const Color(0xFF23005C) : Colors.white,
       secondaryContainer: isDark
@@ -109,7 +115,6 @@ class PulseTheme {
       outline: border,
     );
 
-    // 4-level type scale matching Aura Stitch design
     final textTheme = TextTheme(
       headlineMedium: TextStyle(
         fontSize: 24,

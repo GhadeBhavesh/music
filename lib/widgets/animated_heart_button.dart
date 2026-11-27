@@ -54,7 +54,9 @@ class _AnimatedHeartButtonState extends State<AnimatedHeartButton>
     final scheme = Theme.of(context).colorScheme;
     return Semantics(
       button: true,
-      label: widget.isFavourite ? 'Remove from favourites' : 'Add to favourites',
+      label: widget.isFavourite
+          ? 'Remove from favourites'
+          : 'Add to favourites',
       child: SizedBox(
         width: 48,
         height: 48,

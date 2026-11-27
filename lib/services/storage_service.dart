@@ -45,9 +45,7 @@ class StorageService {
     if (trimmed.isEmpty) return loadRecentSearches();
 
     final current = loadRecentSearches();
-    current.removeWhere(
-      (item) => item.toLowerCase() == trimmed.toLowerCase(),
-    );
+    current.removeWhere((item) => item.toLowerCase() == trimmed.toLowerCase());
     current.insert(0, trimmed);
     if (current.length > maxRecentSearches) {
       current.removeRange(maxRecentSearches, current.length);

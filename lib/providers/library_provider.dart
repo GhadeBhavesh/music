@@ -32,8 +32,9 @@ class LibraryProvider extends ChangeNotifier {
   }
 
   Future<void> toggleThemeMode() async {
-    _themeMode =
-        _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+    _themeMode = _themeMode == ThemeMode.dark
+        ? ThemeMode.light
+        : ThemeMode.dark;
     notifyListeners();
     await _storage.saveThemeMode(_themeMode);
   }

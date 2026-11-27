@@ -46,10 +46,10 @@ class _HomeScreenState extends State<HomeScreen> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final discover = context.watch<DiscoverProvider>();
-    final playback = context.select<AudioPlayerService,
-        ({int? songId, bool isPlaying})>(
-      (a) => (songId: a.currentSong?.id, isPlaying: a.isPlaying),
-    );
+    final playback = context
+        .select<AudioPlayerService, ({int? songId, bool isPlaying})>(
+          (a) => (songId: a.currentSong?.id, isPlaying: a.isPlaying),
+        );
     final hour = DateTime.now().hour;
     final greeting = _greetingForHour(hour);
     final vibe = _vibeForHour(hour, discover.selectedGenre);
@@ -151,7 +151,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          // Genre mood pill carousel
           SliverToBoxAdapter(
             child: SizedBox(
               height: 48,
@@ -236,7 +235,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             )
           else ...[
-            // Section 1: Horizontal Carousel of Large Artwork Cards
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
@@ -295,7 +293,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
 
-            // Section 2: Vertical List of Tracks
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(

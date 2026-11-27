@@ -28,14 +28,11 @@ class SongTile extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
-    // Only rebuild when THIS song's active/playing state or favourite state changes
-    // (never on 100ms audio position ticks!).
-    final playback = context.select<AudioPlayerService, ({bool isCurrent, bool isPlaying})>(
-      (a) {
-        final current = a.currentSong?.id == song.id;
-        return (isCurrent: current, isPlaying: current && a.isPlaying);
-      },
-    );
+    final playback = context
+        .select<AudioPlayerService, ({bool isCurrent, bool isPlaying})>((a) {
+          final current = a.currentSong?.id == song.id;
+          return (isCurrent: current, isPlaying: current && a.isPlaying);
+        });
     final isFav = context.select<LibraryProvider, bool>(
       (lib) => lib.isFavourite(song),
     );
@@ -111,12 +108,12 @@ class SongTile extends StatelessWidget {
                                     song.title,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style:
-                                        theme.textTheme.titleMedium?.copyWith(
-                                      color: isCurrent
-                                          ? scheme.primary
-                                          : scheme.onSurface,
-                                    ),
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(
+                                          color: isCurrent
+                                              ? scheme.primary
+                                              : scheme.onSurface,
+                                        ),
                                   ),
                                 ),
                                 if (isCurrent) ...[
@@ -127,17 +124,18 @@ class SongTile extends StatelessWidget {
                                       vertical: 1,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: scheme.primaryContainer
-                                          .withValues(alpha: 0.22),
+                                      color: scheme.primaryContainer.withValues(
+                                        alpha: 0.22,
+                                      ),
                                       borderRadius: BorderRadius.circular(4),
                                     ),
                                     child: Text(
                                       'NOW',
-                                      style:
-                                          theme.textTheme.labelSmall?.copyWith(
-                                        fontSize: 9,
-                                        color: scheme.primary,
-                                      ),
+                                      style: theme.textTheme.labelSmall
+                                          ?.copyWith(
+                                            fontSize: 9,
+                                            color: scheme.primary,
+                                          ),
                                     ),
                                   ),
                                 ],
@@ -174,8 +172,9 @@ class SongTile extends StatelessWidget {
                       ),
                       AnimatedHeartButton(
                         isFavourite: isFav,
-                        onPressed: () =>
-                            context.read<LibraryProvider>().toggleFavourite(song),
+                        onPressed: () => context
+                            .read<LibraryProvider>()
+                            .toggleFavourite(song),
                       ),
                       ?trailingExtra,
                     ],
@@ -228,7 +227,9 @@ class SongTile extends StatelessWidget {
               ),
               ListTile(
                 leading: Icon(
-                  isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                  isFav
+                      ? Icons.favorite_rounded
+                      : Icons.favorite_border_rounded,
                 ),
                 title: Text(
                   isFav ? 'Remove from favourites' : 'Save to favourites',

@@ -94,9 +94,7 @@ class ItunesApiService {
         'Network error while reaching iTunes. Please retry.',
       );
     } on FormatException {
-      throw const ItunesApiException(
-        'Received unreadable data from iTunes.',
-      );
+      throw const ItunesApiException('Received unreadable data from iTunes.');
     }
   }
 
@@ -104,7 +102,9 @@ class ItunesApiService {
   /// keeping API usage minimal (2 requests per refresh).
   Future<DiscoverFeed> fetchDiscoverFeed({String? genreQuery}) async {
     final featuredQuery = genreQuery ?? 'synthwave indie electronic';
-    final tracksQuery = genreQuery != null ? '$genreQuery hits' : 'acoustic chill pop';
+    final tracksQuery = genreQuery != null
+        ? '$genreQuery hits'
+        : 'acoustic chill pop';
 
     final results = await Future.wait([
       searchSongs(featuredQuery, limit: 12),

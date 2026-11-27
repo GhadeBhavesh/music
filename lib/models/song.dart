@@ -37,9 +37,11 @@ class Song {
 
   factory Song.fromItunesJson(Map<String, dynamic> json) {
     final rawPreview = json['previewUrl'] as String?;
-    final rawArtwork = (json['artworkUrl100'] ?? json['artworkUrl60']) as String?;
+    final rawArtwork =
+        (json['artworkUrl100'] ?? json['artworkUrl60']) as String?;
     return Song(
-      id: (json['trackId'] as num?)?.toInt() ??
+      id:
+          (json['trackId'] as num?)?.toInt() ??
           '${json['trackName']}_${json['artistName']}'.hashCode,
       title: (json['trackName'] as String?)?.trim().isNotEmpty == true
           ? (json['trackName'] as String).trim()
@@ -73,15 +75,15 @@ class Song {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'title': title,
-        'artist': artist,
-        'album': album,
-        'artworkUrl': artworkUrl,
-        'previewUrl': previewUrl,
-        'durationMs': durationMs,
-        'genre': genre,
-      };
+    'id': id,
+    'title': title,
+    'artist': artist,
+    'album': album,
+    'artworkUrl': artworkUrl,
+    'previewUrl': previewUrl,
+    'durationMs': durationMs,
+    'genre': genre,
+  };
 
   static String encodeList(List<Song> songs) =>
       jsonEncode(songs.map((s) => s.toJson()).toList());

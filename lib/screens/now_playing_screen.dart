@@ -90,27 +90,30 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
 
   @override
   Widget build(BuildContext context) {
-    final np = context.select<
-        AudioPlayerService,
-        ({
-          Song? song,
-          bool isPlaying,
-          bool isLoading,
-          bool shuffleEnabled,
-          RepeatMode repeatMode,
-          String? playbackError,
-        })>(
-      (a) => (
-        song: a.currentSong,
-        isPlaying: a.isPlaying,
-        isLoading: a.isLoading,
-        shuffleEnabled: a.shuffleEnabled,
-        repeatMode: a.repeatMode,
-        playbackError: a.playbackError,
-      ),
-    );
+    final np = context
+        .select<
+          AudioPlayerService,
+          ({
+            Song? song,
+            bool isPlaying,
+            bool isLoading,
+            bool shuffleEnabled,
+            RepeatMode repeatMode,
+            String? playbackError,
+          })
+        >(
+          (a) => (
+            song: a.currentSong,
+            isPlaying: a.isPlaying,
+            isLoading: a.isLoading,
+            shuffleEnabled: a.shuffleEnabled,
+            repeatMode: a.repeatMode,
+            playbackError: a.playbackError,
+          ),
+        );
     final song = np.song;
-    final isFav = song != null &&
+    final isFav =
+        song != null &&
         context.select<LibraryProvider, bool>((lib) => lib.isFavourite(song));
 
     if (song == null) {
@@ -449,8 +452,9 @@ class _SwipeableArtwork extends StatelessWidget {
                   gradient: SweepGradient(
                     colors: [
                       scheme.primary.withValues(alpha: isPlaying ? 0.50 : 0.18),
-                      scheme.secondary
-                          .withValues(alpha: isPlaying ? 0.45 : 0.12),
+                      scheme.secondary.withValues(
+                        alpha: isPlaying ? 0.45 : 0.12,
+                      ),
                       Colors.transparent,
                       scheme.primary.withValues(alpha: isPlaying ? 0.50 : 0.18),
                     ],
@@ -569,10 +573,10 @@ class _SeekSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final timing = context.select<AudioPlayerService,
-        ({Duration position, Duration duration})>(
-      (a) => (position: a.position, duration: a.duration),
-    );
+    final timing = context
+        .select<AudioPlayerService, ({Duration position, Duration duration})>(
+          (a) => (position: a.position, duration: a.duration),
+        );
     final totalMs = timing.duration.inMilliseconds.clamp(1, 600000);
     final posMs = timing.position.inMilliseconds.clamp(0, totalMs);
 
@@ -600,9 +604,9 @@ class _SeekSection extends StatelessWidget {
               activeColor: scheme.primary,
               inactiveColor: scheme.onSurface.withValues(alpha: 0.16),
               onChanged: (value) {
-                context
-                    .read<AudioPlayerService>()
-                    .seek(Duration(milliseconds: value.round()));
+                context.read<AudioPlayerService>().seek(
+                  Duration(milliseconds: value.round()),
+                );
               },
             ),
           ),

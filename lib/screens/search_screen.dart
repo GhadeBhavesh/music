@@ -106,17 +106,12 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
           ),
         ),
-        Expanded(
-          child: _buildBody(context, search),
-        ),
+        Expanded(child: _buildBody(context, search)),
       ],
     );
   }
 
-  Widget _buildBody(
-    BuildContext context,
-    SearchProvider search,
-  ) {
+  Widget _buildBody(BuildContext context, SearchProvider search) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
@@ -257,7 +252,11 @@ class _SearchScreenState extends State<SearchScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.error_outline_rounded, size: 48, color: scheme.error),
+                Icon(
+                  Icons.error_outline_rounded,
+                  size: 48,
+                  color: scheme.error,
+                ),
                 const SizedBox(height: PulseSpacing.md),
                 Text(
                   search.errorMessage ?? 'Search failed.',
@@ -285,7 +284,6 @@ class _SearchScreenState extends State<SearchScreen> {
 
         return CustomScrollView(
           slivers: [
-            // Top Result Spotlight Bento Card
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
@@ -323,20 +321,22 @@ class _SearchScreenState extends State<SearchScreen> {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    Selector<AudioPlayerService, ({int? songId, bool isPlaying})>(
-                      selector: (_, a) => (
-                        songId: a.currentSong?.id,
-                        isPlaying: a.isPlaying,
-                      ),
+                    Selector<
+                      AudioPlayerService,
+                      ({int? songId, bool isPlaying})
+                    >(
+                      selector: (_, a) =>
+                          (songId: a.currentSong?.id, isPlaying: a.isPlaying),
                       builder: (context, playback, _) => _TopResultCard(
                         song: topResult,
                         isCurrent: playback.songId == topResult.id,
                         isPlaying:
-                            playback.songId == topResult.id && playback.isPlaying,
+                            playback.songId == topResult.id &&
+                            playback.isPlaying,
                         onTap: topResult.hasPreview
                             ? () => context
-                                .read<AudioPlayerService>()
-                                .playFromList(results, topIndex)
+                                  .read<AudioPlayerService>()
+                                  .playFromList(results, topIndex)
                             : null,
                       ),
                     ),
@@ -416,9 +416,7 @@ class _TopResultCard extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: scheme.outline.withValues(alpha: 0.35),
-            ),
+            border: Border.all(color: scheme.outline.withValues(alpha: 0.35)),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -498,8 +496,9 @@ class _TopResultCard extends StatelessWidget {
                   boxShadow: song.hasPreview
                       ? [
                           BoxShadow(
-                            color:
-                                scheme.primaryContainer.withValues(alpha: 0.4),
+                            color: scheme.primaryContainer.withValues(
+                              alpha: 0.4,
+                            ),
                             blurRadius: 14,
                           ),
                         ]

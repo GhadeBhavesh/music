@@ -35,10 +35,17 @@ class _MiniPlayerState extends State<MiniPlayer>
 
   @override
   Widget build(BuildContext context) {
-    final state = context.select<AudioPlayerService,
-        ({Song? song, bool isPlaying, bool isLoading})>(
-      (a) => (song: a.currentSong, isPlaying: a.isPlaying, isLoading: a.isLoading),
-    );
+    final state = context
+        .select<
+          AudioPlayerService,
+          ({Song? song, bool isPlaying, bool isLoading})
+        >(
+          (a) => (
+            song: a.currentSong,
+            isPlaying: a.isPlaying,
+            isLoading: a.isLoading,
+          ),
+        );
     final song = state.song;
     if (song == null) return const SizedBox.shrink();
 
@@ -179,16 +186,17 @@ class _MiniPlayerState extends State<MiniPlayer>
                         ],
                       ),
                     ),
-                    // Only the 2.5px progress bar rebuilds on position ticks!
                     Selector<AudioPlayerService, double>(
                       selector: (_, a) => a.progress,
                       builder: (_, progress, _) => LinearProgressIndicator(
                         value: progress,
                         minHeight: 2.5,
-                        backgroundColor:
-                            scheme.onSurface.withValues(alpha: 0.10),
-                        valueColor:
-                            AlwaysStoppedAnimation<Color>(scheme.primary),
+                        backgroundColor: scheme.onSurface.withValues(
+                          alpha: 0.10,
+                        ),
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          scheme.primary,
+                        ),
                       ),
                     ),
                   ],

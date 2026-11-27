@@ -45,13 +45,13 @@ class QueueManager {
 
   Song? get currentSong =>
       (_currentIndex >= 0 && _currentIndex < _playOrder.length)
-          ? _playOrder[_currentIndex]
-          : null;
+      ? _playOrder[_currentIndex]
+      : null;
 
   List<Song> get upcomingSongs =>
       (_currentIndex >= 0 && _currentIndex + 1 < _playOrder.length)
-          ? List.unmodifiable(_playOrder.sublist(_currentIndex + 1))
-          : const [];
+      ? List.unmodifiable(_playOrder.sublist(_currentIndex + 1))
+      : const [];
 
   bool get isEmpty => _playOrder.isEmpty;
 
